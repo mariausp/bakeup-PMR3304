@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{% block title %}BakeUp — Posts{% endblock %}</title>
+{% load static %}
+<style>
+  /* Paleta fofinha inspirada nas suas imagens */
+  :root{
+    --paper:#fff6ea;        /* papel creme */
+    --ink:#2b1a1a;          /* marrom escuro */
+    --accent:#e8473f;       /* vermelho morango */
+    --accent-2:#ff8fb3;     /* rosinha */
+    --card:#fffaf3;         /* cartão claro */
+    --line:#f0d9c2;         /* traço vintage */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,Segoe UI,Inter,Arial,sans-serif;
+    background-image:
+      url("{% static 'img/coracao-vazado.png' %}"),
+      url("{% static 'img/cookie.png' %}"),
+      url("{% static 'img/cupcake-rosa.png' %}");
+    background-repeat:no-repeat,no-repeat,no-repeat;
+    background-size:180px,160px,170px;
+    background-position: calc(100% - 40px) 80px, 40px 420px, calc(50% + 420px) calc(100% - 220px);
+    background-attachment: fixed;
+  }
+  header{
+    background:linear-gradient(0deg,#fff2e4,#fffaf5);
+    border-bottom:2px dashed var(--line);
+    position:sticky;top:0;z-index:10;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px;color:var(--accent)}
+  .brand img{height:42px;width:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.08))}
+  nav a{
+    margin-right:16px;text-decoration:none;color:var(--ink);
+    padding:6px 12px;border-radius:12px;border:2px dashed transparent;
+  }
+  nav a:hover{border-color:var(--accent-2);background:#fff1f7}
+  .grid{display:grid;gap:16px}
+  .card{
+    background:var(--card);border:2px dashed var(--line);
+    border-radius:20px;box-shadow:0 12px 28px rgba(43,26,26,.08);
+    padding:22px;
+  }
+  h1,h2,h3{color:var(--accent);letter-spacing:.4px}
+  .btn{
+    display:inline-block;padding:.75rem 1.05rem;background:var(--accent);
+    color:#fff;border-radius:16px;text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,.08);
+  }
+  .btn.alt{background:var(--accent-2)}
+  form input, form textarea{
+    width:100%;padding:.85rem;border:2px dashed var(--line);
+    border-radius:14px;background:#fffdf9;margin:.5rem 0;
+  }
+  small.muted{color:#6e4e4e}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;gap:16px;align-items:center;justify-content:space-between">
+      <div class="brand">
+        <img src="{% static 'img/bolo-morango.png' %}" alt="BakeUp logo">
+        <span>BAKEUP</span>
+      </div>
+      <nav>
+        <a href="{% url 'posts:list' %}">Início</a>
+        <a href="{% url 'posts:create' %}">Novo post</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}">Sair</a>
+        {% else %}
+          <a href="{% url 'login' %}">Entrar</a>
+        {% endif %}
+        <!-- aparecerá depois na Parte 3 -->
+        <a href="{% url 'posts:categories' %}">Categorias</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" style="padding:26px">{% block content %}{% endblock %}</main>
+</body>
+</html>

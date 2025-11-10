@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ post.titulo }} — BakeUp{% endblock %}
+{% block content %}
+  <article class="card">
+    <h1>{{ post.titulo }}</h1>
+    <p class="muted"><small>{{ post.data_postagem|date:"d/m/Y H:i" }} · por {{ post.autor }}</small></p>
+    <div style="margin-top:12px">{{ post.conteudo|safe }}</div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <a class="btn alt" href="{% url 'posts:update' slug=post.slug %}">Editar</a>
+      <a class="btn" style="background:#b00020" href="{% url 'posts:delete' slug=post.slug %}">Excluir</a>
+    </div>
+  </article>
+{% endblock %}

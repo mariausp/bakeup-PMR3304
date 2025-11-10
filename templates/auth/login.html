@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Entrar — BakeUp{% endblock %}
+{% block content %}
+<form class="card" method="post">{% csrf_token %}
+  <h2>Entrar</h2>
+  <label>Usuário</label><input name="username" required>
+  <label>Senha</label><input type="password" name="password" required>
+  <button class="btn" type="submit">Entrar</button>
+</form>
+{% endblock %}
